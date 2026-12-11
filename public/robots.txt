@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rizkiastro.netlify.app/sitemap-index.xml
+Sitemap: https://rizkikhair.my.id/sitemap-index.xml
