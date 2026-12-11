@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://rizkiastro.netlify.app"
+  to = "https://rizkikhair.my.id"
+  status = 301
+  force = true
