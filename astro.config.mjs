@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://rizkiastro.netlify.app",
+  site: "https://rizkikhair.my.id",
   vite: {
     plugins: [tailwindcss()]
   },
