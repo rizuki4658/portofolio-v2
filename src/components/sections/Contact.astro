@@ -2,16 +2,8 @@
 import Container from "../layout/Container.astro";
 import Button from "../ui/Button.astro";
 
-const links = [
-  {
-    label: "GitHub",
-    href: "https://github.com/rizuki4658",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/rizki-khair-0b5a67186/",
-  }
-];
+const githubUrl = "https://github.com/rizuki4658";
+const linkedinUrl = "https://www.linkedin.com/in/rizki-khair-0b5a67186/";
 
 const availability = [
   "Frontend engineering opportunities",
@@ -37,40 +29,111 @@ const availability = [
           freelance projects where clean UI, maintainable code, and product thinking matter.
         </p>
 
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button href="mailto:rizkikhair4658@gmail.com" variant="dark">
-            Send Email
-          </Button>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {availability.map((item) => (
+            <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300">
+              {item}
+            </span>
+          ))}
+        </div>
 
+        <div class="mt-16 flex flex-col gap-3 sm:flex-row">
           <Button href="#projects" variant="outline">
             View Projects
           </Button>
+
+          <Button href={githubUrl} variant="outline" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </Button>
         </div>
       </div>
 
-      <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
-          Available For
+      <form
+        name="contact"
+        method="POST"
+        action="/contact-success"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="rounded-3xl border border-white/10 bg-white/5 p-6"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+
+        <!-- Honeypot field: keep empty. It helps Netlify filter automated spam. -->
+        <p class="hidden">
+          <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
         </p>
 
-        <div class="mt-5 space-y-3">
-          {availability.map((item) => (
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
-              <p class="text-sm font-medium text-slate-200">
-                {item}
-              </p>
-            </div>
-          ))}
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+          Have something in mind?
+        </p>
+
+        <div class="mt-3 space-y-3">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block">
+              <span class="sr-only">Name</span>
+              <input
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder="Name"
+                class="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-white/30"
+              />
+            </label>
+
+            <label class="block">
+              <span class="sr-only">Email</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="Email"
+                class="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-white/30"
+              />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="sr-only">Message</span>
+            <textarea
+              name="message"
+              rows="4"
+              required
+              placeholder="Tell me about your project or opportunity..."
+              class="w-full resize-y rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-6 text-white placeholder:text-slate-500 outline-none transition focus:border-white/30"
+            ></textarea>
+          </label>
         </div>
 
-        <div class="mt-6 flex flex-wrap gap-3">
-          {links.map((link) => (
-            <Button href={link.href} variant="outline" size="sm">
-              {link.label}
-            </Button>
-          ))}
+        <Button type="submit" variant="dark" class="mt-3 w-full">
+          Send Message
+        </Button>
+
+        <div class="mt-5 flex items-center gap-3 text-xs text-slate-500">
+          <span aria-hidden="true" class="h-px flex-1 bg-white/10"></span>
+          or reach me via
+          <span aria-hidden="true" class="h-px flex-1 bg-white/10"></span>
         </div>
-      </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+          <a
+            href="mailto:rizkikhair4658@gmail.com"
+            class="text-slate-300 transition hover:text-white"
+          >
+            Email
+          </a>
+
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-300 transition hover:text-white"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </form>
     </div>
   </Container>
 </section>

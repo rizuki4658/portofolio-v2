@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   image?: string;
   type?: "website" | "article";
+  noindex?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = "Frontend Engineer building clean, scalable, and production-ready web interfaces.",
   image = "/og-image.webp",
   type = "website",
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -31,7 +33,7 @@ const imageUrl = new URL(image, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
     <meta name="author" content="Rizki Khair" />
 
     <meta property="og:title" content={title} />
